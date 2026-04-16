@@ -1,1 +1,1 @@
-# cdk_project package
+# CDK Project Module

@@ -1,1 +1,1 @@
-# loggroup_backup package
+# LogGroup Backup Stack Module

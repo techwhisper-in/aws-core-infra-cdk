@@ -1,6 +1,8 @@
 {
     "schedule_expression": "cron(0 2 * * ? *)",
 
+    "vpc_id": "vpc-xxxxxxxxxxxxxxxxx",
+
     "s3_bucket_name": "loggroup-backup-123456789-ca-central-1",
     "s3_versioned": true,
     "s3_encryption": "S3_MANAGED",
@@ -12,19 +14,29 @@
     "sns_emails": "admin@example.com,devops@example.com",
     "sns_topic_display_name": "LogGroup Backup Failure Notifications",
 
-    "lambda_function_name": "loggroup-backup-handler",
-    "lambda_runtime": "PYTHON_3_12",
-    "lambda_memory_size": 256,
-    "lambda_timeout_minutes": 15,
-    "lambda_handler": "loggroup_backup_handler.lambda_handler",
-    "lambda_description": "Orchestrates CloudWatch LogGroup export to S3 Intelligent-Tiering",
+    "ecr_repository_name": "loggroup-backup-batch",
+    "ecr_image_tag": "latest",
+    "ecr_scan_on_push": true,
+    "ecr_max_image_count": 5,
+    "ecr_removal_on_delete": "RETAIN",
 
-    "eventbridge_rule_description": "Triggers LogGroup backup Lambda on schedule",
+    "batch_job_definition_name": "loggroup-backup-job",
+    "batch_vcpus": 1,
+    "batch_memory_mib": 2048,
+    "batch_timeout_minutes": 120,
+    "batch_compute_env_name": "loggroup-backup-compute",
+    "batch_job_queue_name": "loggroup-backup-queue",
+    "batch_max_vcpus": 4,
+    "batch_assign_public_ip": true,
+    "batch_job_description": "Orchestrates CloudWatch LogGroup export to S3 Intelligent-Tiering",
+    "batch_use_spot": true,
+
+    "eventbridge_rule_description": "Triggers LogGroup backup Batch job on schedule",
 
     "alarm_evaluation_periods": 1,
     "alarm_threshold": 1,
     "alarm_period_minutes": 5,
-    "alarm_description": "Alarm when LogGroup backup Lambda encounters errors",
+    "alarm_description": "Alarm when LogGroup backup Batch job fails",
 
     "export_prefix": "loggroup-exports",
     "temp_retention_days": 30,
