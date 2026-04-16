@@ -1,0 +1,37 @@
+{
+    "schedule_expression": "cron(0 2 * * ? *)",
+
+    "s3_bucket_name": "loggroup-backup-123456789-ca-central-1",
+    "s3_versioned": true,
+    "s3_encryption": "S3_MANAGED",
+
+    "dynamodb_table_name": "LogGroupExportTracker",
+    "dynamodb_billing_mode": "PAY_PER_REQUEST",
+    "dynamodb_point_in_time_recovery": true,
+
+    "sns_emails": "admin@example.com,devops@example.com",
+    "sns_topic_display_name": "LogGroup Backup Failure Notifications",
+
+    "lambda_function_name": "loggroup-backup-handler",
+    "lambda_runtime": "PYTHON_3_12",
+    "lambda_memory_size": 256,
+    "lambda_timeout_minutes": 15,
+    "lambda_handler": "loggroup_backup_handler.lambda_handler",
+    "lambda_description": "Orchestrates CloudWatch LogGroup export to S3 Intelligent-Tiering",
+
+    "eventbridge_rule_description": "Triggers LogGroup backup Lambda on schedule",
+
+    "alarm_evaluation_periods": 1,
+    "alarm_threshold": 1,
+    "alarm_period_minutes": 5,
+    "alarm_description": "Alarm when LogGroup backup Lambda encounters errors",
+
+    "export_prefix": "loggroup-exports",
+    "temp_retention_days": 30,
+    "log_group_prefixes": [],
+    "full_export_mode": false,
+    "export_days_back": 1,
+    "max_retries": 3,
+    "export_poll_interval_seconds": 10,
+    "export_timeout_seconds": 300
+}

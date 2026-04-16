@@ -1,0 +1,16 @@
+{
+    "environments": {
+        "primary": {
+            "account": "123456789",
+            "region": "ca-central-1"
+        },
+        "alternative": {
+            "account": "123456789",
+            "region": "us-east-1"
+        }
+    },
+    "enabled_stacks": {
+        "loggroup_backup": true,
+        "loggroup_backup_alternative": false
+    }
+}
